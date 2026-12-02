@@ -23,6 +23,15 @@
 
   <!-- Compiled Tailwind CSS -->
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo(0, 0);
+  </script>
 
   <style>
     /* Deep midnight obsidian-navy base */
@@ -51,8 +60,10 @@
     }
 
     /* Frosted glass panel with crisp 1px cyan border & top/bottom specular light flares */
-    .glass-frame {
+    :where(.glass-frame) {
       position: relative;
+    }
+    .glass-frame {
       background: linear-gradient(160deg, rgba(13, 25, 48, 0.62) 0%, rgba(5, 11, 24, 0.78) 100%);
       border: 1px solid rgba(56, 189, 248, 0.22);
       backdrop-filter: blur(18px);
@@ -317,16 +328,11 @@
         animation: fadeInSmooth 1.2s ease-out 0.6s forwards;
       }
 
-      /* Scroll-triggered staggered reveal */
+      /* Scroll-triggered reveal (always visible, subtle lift) */
       .reveal-on-scroll {
-        opacity: 0;
-        transform: translateY(18px);
-        transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .reveal-on-scroll.is-visible {
         opacity: 1;
         transform: translateY(0);
+        transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
       }
     }
   </style>
@@ -1106,8 +1112,23 @@
 
   <script>
     /* ==========================================================================
-       1. MOBILE NAVIGATION & ACTIVE SECTION TRACKING
+       1. SCROLL-TO-TOP ON RELOAD, SMOOTH NAV & ACTIVE SECTION TRACKING
        ========================================================================== */
+    window.addEventListener('pageshow', () => {
+      window.scrollTo(0, 0);
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', (e) => {
+        const targetId = anchor.getAttribute('href').slice(1);
+        const targetEl = targetId ? document.getElementById(targetId) : null;
+        if (targetEl) {
+          e.preventDefault();
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
     const mobileToggle = document.getElementById('mobile-toggle');
     const mobileDrawer = document.getElementById('mobile-drawer');
 
