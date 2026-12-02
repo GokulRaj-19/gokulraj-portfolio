@@ -1,0 +1,256 @@
+/* Base theme */
+html, body {
+  background-color: #030711;
+  color: #E2E8F0;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.ambient-backdrop {
+  background:
+    radial-gradient(ellipse 65% 45% at 50% 18%, rgba(14, 165, 233, 0.14) 0%, rgba(7, 16, 34, 0.4) 55%, rgba(3, 7, 17, 1) 100%),
+    radial-gradient(circle at 15% 65%, rgba(56, 189, 248, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(14, 165, 233, 0.07) 0%, transparent 45%);
+}
+
+.metallic-headline {
+  background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 58%, #94A3B8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 8px 32px rgba(56, 189, 248, 0.14);
+}
+
+/* Frosted glass panels */
+:where(.glass-frame) {
+  position: relative;
+}
+
+.glass-frame {
+  background: linear-gradient(160deg, rgba(13, 25, 48, 0.62) 0%, rgba(5, 11, 24, 0.78) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 20px 50px -15px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 0 rgba(186, 230, 253, 0.18);
+}
+
+.specular-top::before,
+.specular-bottom::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 1.5px;
+  pointer-events: none;
+}
+
+.specular-top::before {
+  top: -1px;
+  width: 48%;
+  background: linear-gradient(90deg, transparent 0%, #38BDF8 45%, #E0F2FE 50%, #38BDF8 55%, transparent 100%);
+  box-shadow: 0 0 14px 2px rgba(56, 189, 248, 0.65);
+}
+
+.specular-bottom::after {
+  bottom: -1px;
+  width: 56%;
+  background: linear-gradient(90deg, transparent 0%, #0EA5E9 45%, #BAE6FD 50%, #0EA5E9 55%, transparent 100%);
+  box-shadow: 0 0 16px 2px rgba(14, 165, 233, 0.6);
+}
+
+.glass-card-interactive {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.glass-card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.52);
+  box-shadow:
+    0 22px 45px -15px rgba(14, 165, 233, 0.24),
+    inset 0 1px 0 0 rgba(186, 230, 253, 0.28);
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(56, 189, 248, 0.13), transparent 68%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.spotlight-card:hover::after {
+  opacity: 1;
+}
+
+/* Buttons & chips */
+.btn-cyan-primary {
+  background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+  border: 1px solid rgba(186, 230, 253, 0.45);
+  box-shadow: 0 0 24px rgba(14, 165, 233, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-cyan-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 32px rgba(56, 189, 248, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  filter: brightness(1.08);
+}
+
+.btn-glass-secondary {
+  background: rgba(15, 28, 52, 0.65);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  backdrop-filter: blur(12px);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-glass-secondary:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.65);
+  background: rgba(20, 38, 70, 0.8);
+}
+
+.tech-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  color: #BAE6FD;
+  background: rgba(14, 165, 233, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  border-radius: 8px;
+  padding: 5px 11px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.tech-chip:hover {
+  border-color: rgba(56, 189, 248, 0.65);
+  background: rgba(56, 189, 248, 0.18);
+  color: #FFFFFF;
+}
+
+/* Keyframes */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes flareBreathe {
+  0%, 100% { opacity: 0.72; filter: brightness(1); }
+  50% { opacity: 1; filter: brightness(1.3); }
+}
+
+@keyframes heroSweep {
+  0% { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+  20% { opacity: 0.55; }
+  80% { opacity: 0.35; }
+  100% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
+}
+
+@keyframes circuitPulse {
+  0% { stroke-dashoffset: 360; opacity: 0; }
+  15%, 85% { opacity: 0.95; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes nodePulse {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+@keyframes sparkDraw {
+  from { stroke-dashoffset: 280; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes fadeInSmooth {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalReveal {
+  0% { opacity: 0; transform: scale(0.95) translateY(14px); }
+  70% { opacity: 1; transform: scale(1.008) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes modalExit {
+  from { opacity: 1; transform: scale(1) translateY(0); }
+  to { opacity: 0; transform: scale(0.96) translateY(10px); }
+}
+
+.modal-reveal { animation: modalReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.modal-exit { animation: modalExit 0.18s ease-in forwards; }
+
+.project-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.project-card.filtering-out {
+  opacity: 0;
+  transform: scale(0.97) translateY(8px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .float-widget { animation: floatSlow 5.5s ease-in-out infinite; }
+  .float-widget-delayed { animation: floatSlow 6.2s ease-in-out 1.4s infinite; }
+  .specular-top::before, .specular-bottom::after { animation: flareBreathe 4.4s ease-in-out infinite; }
+
+  .hero-light-sweep {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .hero-light-sweep::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 42%;
+    background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.14) 50%, transparent 100%);
+    animation: heroSweep 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.35s 1 forwards;
+    opacity: 0;
+  }
+
+  .circuit-pulse-trace {
+    stroke-dasharray: 44 316;
+    stroke-dashoffset: 360;
+    animation: circuitPulse 7.5s linear infinite;
+  }
+
+  .circuit-pulse-trace-delayed {
+    stroke-dasharray: 38 322;
+    stroke-dashoffset: 360;
+    animation: circuitPulse 9s linear 3.2s infinite;
+  }
+
+  .circuit-node-glow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nodePulse 3.8s ease-in-out infinite;
+  }
+
+  .sparkline-animated {
+    stroke-dasharray: 280;
+    stroke-dashoffset: 280;
+    animation: sparkDraw 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+  }
+
+  .sparkfill-animated {
+    opacity: 0;
+    animation: fadeInSmooth 1.2s ease-out 0.6s forwards;
+  }
+}
