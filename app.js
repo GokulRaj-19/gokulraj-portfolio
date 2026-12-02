@@ -83,7 +83,7 @@ const ARCHITECTURE_DATA = {
     category: 'Enterprise Platform // System 01',
     title: 'Learning Management System (LMS)',
     overview: 'Built full-stack modules for course delivery, assessments, and progress tracking with role-based access (Admin, Instructor, Student), RESTful APIs, and optimized SQL queries.',
-    pipeline: 'React.js RBAC Views -> Spring Boot REST Controllers -> Role & Payload Validation -> Spring Data JPA -> PostgreSQL / MySQL',
+    pipeline: 'React.js RBAC UI -> Spring Boot APIs -> Spring Data JPA -> PostgreSQL / MySQL',
     bullets: [
       'Enforced granular Role-Based Access Control (RBAC) across Admin, Instructor, and Student workflows.',
       'Engineered RESTful endpoints for structured course delivery, timed assessments, and learner progress analytics.',
@@ -95,7 +95,7 @@ const ARCHITECTURE_DATA = {
     category: 'Enterprise Platform // System 02',
     title: 'Campus Drive & Digital Evaluation Platform',
     overview: 'Developed recruitment workflows for candidate registration, scheduling, automated scoring APIs, React.js evaluator dashboards, and indexed SQL joins for fast search and reporting.',
-    pipeline: 'Candidate & Evaluator UI -> Spring Boot Drive & Scoring APIs -> Evaluation Service -> Indexed MySQL Joins',
+    pipeline: 'Candidate & Jury UI -> Spring Boot APIs -> Scoring Service -> Indexed MySQL',
     bullets: [
       'Streamlined candidate registration, drive slot scheduling, and digital evaluation lifecycles.',
       'Implemented automated scoring REST APIs integrated directly with live React.js evaluator dashboards.',
@@ -107,7 +107,7 @@ const ARCHITECTURE_DATA = {
     category: 'Enterprise Platform // System 03',
     title: 'Employee Management System (EMS)',
     overview: 'Created CRUD REST APIs, relational schemas, and role-scoped React.js views for employee profiles, attendance, and leave approvals with zero-regression bug fixes.',
-    pipeline: 'Role-Scoped React.js UI -> Spring Boot CRUD & Approval APIs -> Validation Layer -> Normalized PostgreSQL',
+    pipeline: 'Role-Scoped React UI -> Spring Boot APIs -> Validation Layer -> PostgreSQL DB',
     bullets: [
       'Modeled normalized PostgreSQL tables for employee directory records, attendance logs, and leave approvals.',
       'Built role-scoped React.js views separating employee self-service from manager approval queues.',
@@ -119,7 +119,7 @@ const ARCHITECTURE_DATA = {
     category: 'Full Stack Web // System 04',
     title: 'KinderPay - Fee Management Portal',
     overview: 'Built a full-stack fee management portal with React.js interfaces for student fee tracking, parent checkout flows, defaulter management, and automated reminders.',
-    pipeline: 'React.js Parent & Admin UI -> Fee Ledger & Checkout Engine -> Defaulter Tracking -> Automated Reminders',
+    pipeline: 'React.js Admin UI -> Fee Ledger Engine -> Defaulter Tracking -> Auto Reminders',
     bullets: [
       'Designed intuitive React.js interfaces for parent fee checkout flows and real-time installment visibility.',
       'Built administrative defaulter management views to filter overdue balances and track payment status.',

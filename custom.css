@@ -3,6 +3,8 @@ html, body {
   background-color: #030711;
   color: #E2E8F0;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+body {
   overflow-x: hidden;
 }
 
