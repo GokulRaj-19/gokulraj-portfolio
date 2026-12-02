@@ -117,7 +117,7 @@ const ARCHITECTURE_DATA = {
   },
   kinderpay: {
     category: 'Full Stack Web // System 04',
-    title: 'KinderPay - Fee Management Portal',
+    title: 'Notifi-Reminder-System - Fee Management Portal',
     overview: 'Built a full-stack fee management portal with React.js interfaces for student fee tracking, parent checkout flows, defaulter management, and automated reminders.',
     pipeline: 'React.js Admin UI -> Fee Ledger Engine -> Defaulter Tracking -> Auto Reminders',
     bullets: [
@@ -126,8 +126,8 @@ const ARCHITECTURE_DATA = {
       'Integrated automated reminder workflows to reduce manual follow-ups and improve collection cycles.'
     ],
     tags: ['React.js', 'Full Stack Web', 'Fee & Reminder Workflows', 'GitHub Repo'],
-    repoUrl: 'https://github.com/GokulRaj-19/KinderPay',
-    repoLabel: 'View KinderPay Repo',
+    repoUrl: 'https://github.com/GokulRaj-19/Notifi-Reminder-System',
+    repoLabel: 'View Notifi-Reminder-System Repo',
     previewImg: 'kinderpay-preview.png'
   }
 };
