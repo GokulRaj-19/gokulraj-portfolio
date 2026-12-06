@@ -107,13 +107,13 @@ const ARCHITECTURE_DATA = {
     category: 'Enterprise Platform // System 03',
     title: 'Employee Management System (EMS)',
     overview: 'Created CRUD REST APIs, relational schemas, and role-scoped React.js views for employee profiles, attendance, and leave approvals with zero-regression bug fixes.',
-    pipeline: 'Role-Scoped React UI -> Spring Boot APIs -> Validation Layer -> PostgreSQL DB',
+    pipeline: 'Role-Scoped React UI -> .NET (C#) APIs -> Validation Layer -> PostgreSQL DB',
     bullets: [
       'Modeled normalized PostgreSQL tables for employee directory records, attendance logs, and leave approvals.',
       'Built role-scoped React.js views separating employee self-service from manager approval queues.',
       'Delivered zero-regression production fixes backed by structured Git and GitHub workflows.'
     ],
-    tags: ['Java', 'Spring Boot', 'React.js', 'PostgreSQL', 'REST APIs']
+    tags: ['C#', '.NET', 'React.js', 'PostgreSQL', 'REST APIs']
   },
   kinderpay: {
     category: 'Full Stack Web // System 04',
